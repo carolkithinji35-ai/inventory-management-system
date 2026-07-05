@@ -31,7 +31,33 @@ def inventory_handler():
             "message": "Item added to inventory", 
             "item": item
           }), 201
+    
 
+@app.route('/inventory/<int:item_id>', methods=["GET", "PATCH", "DELETE"])
+def inventory_item_handler(item_id):
+    item = next((item for item in inventory if item["id"] == item_id), None)
+
+    if not item:
+        return jsonify({"error": "Item not found"}), 404
+
+    if request.method == "GET":
+        return jsonify(item)
+
+    if request.method == "PATCH":
+        updated_item_data = request.get_json()
+        if not updated_item_data:
+            return jsonify({"error": "No update data provided"}), 400
+        
+        updated_item_data.pop("id", None)
+        item.update(updated_item_data)
+        return jsonify({
+            "message": "Item updated", 
+            "item": item
+          })
+
+    if request.method == "DELETE":
+        inventory.remove(item)
+        return jsonify({"message": "Item deleted"})
 
 if __name__ == '__main__':
     app.run(debug=True)
