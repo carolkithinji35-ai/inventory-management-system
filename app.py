@@ -92,7 +92,10 @@ def lookup_item(barcode):
             "barcode": item.get("code", "N/A"),
             "name": item.get("product_name", "N/A"),
             "brand": item.get("brands", "N/A"),
-            "categories": item.get("categories", "N/A")
+            "categories": item.get("categories", "N/A"),
+            "inventory": item.get("quantity", "N/A"),
+            "price": item.get("price", "N/A")
+
         })
     except ValueError:
         return jsonify({
